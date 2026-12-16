@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Marvin | Who Wants to Be a Godparent?</title>
+  <meta name="description" content="An offline fan-made HIMYM game. Compete against Ted, Robin and Barney to become Marvin’s godparent.">
+  <meta name="theme-color" content="#73563d">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <noscript><p class="panel">Please enable JavaScript to play Marvin.</p></noscript>
+    <header>
+      <h1>Who Wants to Be a Godparent?</h1>
+      <p>Hosted by Marshmallow &amp; Lilypad</p>
+      <button id="sound" class="quiet">Sound: on</button>
+    </header>
+
+    <section id="setup" class="panel">
+      <h2>Welcome, contestant!</h2>
+      <p>Compete against Ted, Robin and Barney for the honor of becoming Marvin's godparent.</p>
+      <label>Your name<input id="name" maxlength="24" value="You"></label>
+      <label>Difficulty
+        <select id="difficulty">
+          <option>Easy</option>
+          <option selected>Normal</option>
+          <option>Hard</option>
+          <option>Legendary</option>
+        </select>
+      </label>
+      <label>Game length
+        <select id="length">
+          <option value="8">Quick — 8 rounds</option>
+          <option value="16" selected>Classic — 16 rounds</option>
+          <option value="24">Extended — 24 rounds</option>
+        </select>
+      </label>
+      <button id="start">Enter the living room</button>
+      <button id="resume" hidden>Resume saved game</button>
+      <details>
+        <summary>How to play</summary>
+        <p>Spin the wheel, answer before time runs out, and watch the other contestants reveal their answers. Answers earn 100, 60, 30 or 0 points. Diaper Daily Double doubles everyone’s score for that question. Use Second Chance once to revise your locked answer before revealing. Five lightning questions conclude the game, worth double. Tied leaders face sudden death.</p>
+      </details>
+      <div id="stats"></div>
+    </section>
+
+    <section id="game" hidden>
+      <div class="panel stage-panel">
+        <div class="room-scene">
+          <div class="hosts-stage"><div class="host-pair"><div class="host-person"><img id="marshAvatar" class="avatar" alt="Marshmallow"><strong>Marshmallow</strong><small>Host</small></div><div class="host-person"><img id="lilyAvatar" class="avatar" alt="Lilypad"><strong>Lilypad</strong><small>Co-host</small></div></div></div>
+          <div id="seat0" class="seat-card seat0"></div>
+          <div id="seat1" class="seat-card seat1"></div>
+
+          <div id="wheelArea" class="coffee-table">
+            <div class="table-rim"></div>
+            <div class="wheelwrap">
+              <div class="pointer"></div>
+              <div id="wheel"></div>
+              <div class="hub">MARVIN</div>
+            </div>
+            <div id="lightningTable" hidden><strong>⚡ LIGHTNING ROUND</strong><span>Five questions • Double points</span><div id="lightningProgress"></div></div>
+          </div>
+
+          <div id="seat3" class="seat-card seat3"></div>
+          <div id="seat2" class="seat-card seat2"></div>
+        </div>
+
+        <div class="prompt-panel">
+          <div class="top"><span id="round" aria-live="polite"></span><span id="timer"></span></div>
+          <div class="host-line"><img id="speakerAvatar" class="result-avatar" alt=""><div id="host" class="host" aria-live="polite"></div></div>
+          <h2 id="question"></h2>
+          <div id="answers"></div>
+          <div id="reveal" class="dialogue-feed"></div>
+          <div class="actions">
+            <button id="spin">Spin the wheel</button>
+            <button id="change" hidden>Second Chance</button>
+            <button id="show" hidden>Reveal answers</button>
+            <button id="next" hidden>Next round</button>
+            <button id="exit" class="quiet">Save &amp; exit</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="end" class="panel" hidden>
+      <h2 id="winner"></h2>
+      <div id="ranking"></div>
+      <div id="awards"></div>
+      <button id="again">Play again</button>
+    </section>
+
+    <footer>Unofficial fan-made game • Original questions and dialogue • Offline play • v2.0.0</footer>
+  </main>
+  <script src="questions.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
